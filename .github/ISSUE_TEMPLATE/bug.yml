@@ -1,0 +1,26 @@
+name: Something is wrong
+description: A bug, or a mistake in a lesson, question or word
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out real names and other details about children. Report security problems from the Security tab.
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it?
+      description: The steps, or the exact question and its answer.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPad, Safari

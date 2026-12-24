@@ -1,6 +1,9 @@
 # Brainy Quest
 
-Gamified learning for kids: **Math Quest**, **Word Wizard** (English) and **Spelling Bee**.
+A free learning game for kids of about 6 to 11: math, English, spelling, science, coding and Scratch. No ads and no account needed.
+
+**[Play it now](https://sharatthk.github.io/brainy-quest/)** | [Report a problem or share an idea](https://github.com/sharatthk/brainy-quest/issues/new/choose) | [Contribute](CONTRIBUTING.md)
+
 It's an installable web app (PWA) with no build step and no dependencies. It runs on Windows, Mac, iPad, Android and iPhone, and works offline after the first visit.
 
 ## Run
@@ -65,6 +68,10 @@ python3 -m venv .venv && .venv/bin/pip install pypdf
 
 You can still add your own lists with **Spelling Bee → Import word list** (one word per line, optional `| definition | sentence`, alternates with `OR`).
 
+## Contributing
+
+Everyone is welcome, beginners too. Start with [CONTRIBUTING.md](CONTRIBUTING.md) and a [good first issue](https://github.com/sharatthk/brainy-quest/issues?q=is%3Aopen+label%3A%22good+first+issue%22). Report security problems privately: see [SECURITY.md](SECURITY.md).
+
 ## Code map
 
 - `js/math/skills.js`: skill tree, generators, worked solutions, misconception detection (pure, unit tested)
@@ -84,3 +91,9 @@ You can still add your own lists with **Spelling Bee → Import word list** (one
 - `js/shared/activity.js`: the per-day activity log (answers, XP, stars) and the grown-ups' This week summary
 - `js/lessons/grades.js`: the grade of every lesson unit and the "Next up" rule; `js/shared/gradeReport.js`: on grade / ahead / catching up per subject for the Grown-ups corner
 - `js/shared/buddy.js`, `js/shared/chest.js`: buddy stages, mood, reactions, gear and the chest roll (pure, unit tested); `js/views/buddy.js`, `js/views/chest.js` render them
+
+## License
+
+Copyright (C) 2026 sharatthk and the Brainy Quest contributors. Licensed under the [GNU AGPL-3.0](LICENSE): you may use, change and share it, but you must keep the copyright notice and share your source under the same license, also when you run a changed version as a website.
+
+The official spelling bee list (`js/spelling/woc2024.js`) is not covered: see [NOTICE.md](NOTICE.md).

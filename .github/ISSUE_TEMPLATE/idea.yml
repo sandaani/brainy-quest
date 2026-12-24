@@ -1,0 +1,16 @@
+name: Idea
+description: Something that would make learning clearer or more fun
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is the idea?
+      description: Who does it help, and how?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: What would the player see or do?
