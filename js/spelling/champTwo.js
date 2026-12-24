@@ -1669,4 +1669,5 @@ export default {
   agelicism: 'the idea that the group you belong to shapes how you act',
   cribo: 'a large, harmless snake of the Americas, also called an indigo snake',
   dromic: 'having to do with a racecourse',
+  nomancy: 'telling fortunes from the letters in a name',
 };

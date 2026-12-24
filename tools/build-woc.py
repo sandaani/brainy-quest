@@ -4,6 +4,9 @@ Usage:
   python3 -m venv .venv && .venv/bin/pip install pypdf
   .venv/bin/python tools/build-woc.py "path/to/2024 Words of the Champions.pdf"
 
+Only the words are taken. The PDF's definitions are not ours to copy: meanings are written for the app in
+wocMeanings.js and champOne/Two/Three.js.
+
 PDF: https://spellingbee.com/sites/default/files/inline-files/2024%20Words%20of%20the%20Champions.pdf
 """
 import json, re, sys, unicodedata
@@ -17,7 +20,6 @@ LEVELS = [
     ('two', 'Two Bee', '2️⃣', range(13, 15), range(15, 29)),
     ('three', 'Three Bee', '3️⃣', range(29, 31), range(31, 39)),
 ]
-VOCAB_PAGES = range(43, 50)
 POS = r'(plural noun|noun|verb|adjective|adverb|interjection|preposition|conjunction|pronoun)'
 DEF_START = re.compile(rf'^{POS}\s*[–-]')
 ENTRY = re.compile(r"^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’\-.]*( [A-Za-zÀ-ÿ'’\-.]+){0,4}\**$")
@@ -65,18 +67,8 @@ def parse(lines):
     return [{'w': e['w'], 'alts': e['alts']} for e in entries]
 
 
-def vocab_definitions(pages):
-    text = '\n'.join(pages[i] for i in VOCAB_PAGES)
-    defs = {}
-    for m in re.finditer(r'^(\S[^–\n]*?) – ([a-z ]+) – (.+?\.)\s*$(?:\n\s{6,}(.+?)$)?', text, re.M):
-        d = m.group(3) + (' ' + m.group(4).strip() if m.group(4) else '')
-        defs[clean(m.group(1)).lower()] = (m.group(2).strip(), re.sub(r'\s+', ' ', d))
-    return defs
-
-
 def main(pdf):
     pages = [p.extract_text() or '' for p in PdfReader(pdf).pages]
-    defs = vocab_definitions(pages)
     seen, lists = set(), []
     for key, name, emoji, study, champs in LEVELS:
         for part, rng, title in (('study', study, 'School Study List'), ('champions', champs, 'Words of the Champions')):
@@ -86,8 +78,7 @@ def main(pdf):
                 if k in seen:
                     continue
                 seen.add(k)
-                pos, d = defs.get(k, ('', ''))
-                words.append({'w': e['w'], **({'alts': e['alts']} if e['alts'] else {}), **({'pos': pos, 'def': d} if d else {})})
+                words.append({'w': e['w'], **({'alts': e['alts']} if e['alts'] else {})})
             lists.append({'id': f'woc24-{key}-{part}', 'name': f'{name} - {title}', 'emoji': emoji, 'group': '2024 Words of the Champions', 'words': words})
     total = sum(len(l['words']) for l in lists)
     body = ',\n'.join('  ' + json.dumps(l, ensure_ascii=False) for l in lists)

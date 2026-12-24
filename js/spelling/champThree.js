@@ -916,4 +916,6 @@ export default {
   ryas: 'Scandinavian rugs with long, shaggy loops',
   creances: 'long cords tied to a hawk while it is being trained',
   beaumontage: 'a paste used to fill cracks in wood or metal',
+  kerril: 'a sea snake from the warm waters around Asia',
+  porwigle: 'an old word for a baby frog with a tail',
 };

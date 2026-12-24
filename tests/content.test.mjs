@@ -109,6 +109,7 @@ test('2024 Words of the Champions lists are complete and clean', async () => {
   assert.equal(new Set(all.map(w => normalizeSpelling(w.w))).size, all.length, 'no duplicate words');
   for (const w of all) assert.match(w.w, /^\p{L}[\p{L}' .-]*$/u, `bad entry: ${w.w}`);
   assert.ok(all.filter(w => w.alts).length >= 40, 'alternate spellings parsed');
+  assert.ok(all.every(w => !w.def && !w.pos), 'no definitions from the official PDF: write our own in wocMeanings.js or champ*.js');
 });
 
 test('alternate spellings are parsed and accepted', async () => {
