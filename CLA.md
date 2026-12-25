@@ -1,5 +1,13 @@
 # Contributor License Agreement
 
+**In plain words:**
+
+- **You keep your code.** It still belongs to you.
+- **Brainy Quest may use it**, change it and share it, also in a paid or closed version, for good.
+- **You agree yourself, as a person.** An AI tool such as Codex or Claude cannot agree for you.
+
+This summary is only a guide. The full text below is the agreement.
+
 This agreement lets Brainy Quest use your contribution and keeps the project's options open. **You keep the copyright to your work.**
 
 "The owner" is the owner of this project, GitHub user `sharatthk`, and anyone the project is later handed over to. "Contribution" is any code, content or other work you submit to this repository.
